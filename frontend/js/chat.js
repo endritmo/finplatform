@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             loadingEl.remove();
             appendMessage('Error connecting to AI service.', 'bot');
         }
-        chatBody.scrollTop = chatBody.scrollHeight;
+        
     };
 
     function linkify(text) {
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
         div.classList.add('message', sender);
         div.innerHTML = linkify(text).replace(/\n/g, '<br>');
         chatBody.appendChild(div);
-        chatBody.scrollTop = chatBody.scrollHeight;
+        div.scrollIntoView({ block: 'start' });   // was: chatBody.scrollTop = chatBody.scrollHeight
         return div;
     }
 

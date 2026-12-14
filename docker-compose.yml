@@ -17,6 +17,8 @@ services:
       dockerfile: Dockerfile
     ports:
       - "80:80"
+    environment:
+      BACKEND_URL: http://backend:8000
     depends_on:
       - backend
     networks:
@@ -37,6 +39,9 @@ services:
       DEBUG:         ${DEBUG:-False}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
       DATABASE_URL:  ${DATABASE_URL}       # ← was hardcoded to SQLite path, now reads from .env
+      DJANGO_SUPERUSER_USERNAME: ${DJANGO_SUPERUSER_USERNAME}
+      DJANGO_SUPERUSER_EMAIL:    ${DJANGO_SUPERUSER_EMAIL}
+      DJANGO_SUPERUSER_PASSWORD: ${DJANGO_SUPERUSER_PASSWORD}
     depends_on:
       - db                                 # ← removed the broken volumes block that was here
     networks:
