@@ -1,5 +1,7 @@
 # FinPlatform — Microservices Edition
 
+You can check out the live demo at finplatform-frontend.onrender.com , because this project is deployed on the free tier of Render, you will have to activate the frontend with the first link, and the backend with https://finplatform-backend.onrender.com/api/health/ wait for "{"status": "ok"}" then head back at finplatform-frontend.onrender.com
+
 Migrated from a Django monolith to a three-service architecture:
 
 ```
