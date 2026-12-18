@@ -19,6 +19,7 @@ services:
       - "80:80"
     environment:
       BACKEND_URL: http://backend:8000
+      BACKEND_HOST: backend
     depends_on:
       - backend
     networks:
