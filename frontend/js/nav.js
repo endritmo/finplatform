@@ -9,10 +9,10 @@ export function renderNav() {
     const isLoggedIn = Auth.isLoggedIn();
 
     const authLinks = isLoggedIn
-        ? `<span style="color:var(--text-muted); margin-left:1.5rem">👤 ${username}</span>
-           <button class="nav-logout-btn" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;margin-left:1.5rem">Logout</button>`
-        : `<a href="/auth/login.html" style="color:var(--accent);margin-left:1.5rem">Login</a>
-           <a href="/auth/signup.html" class="btn-primary" style="padding:0.4rem 1rem;margin-left:1.5rem">Sign Up</a>`;
+        ? `<span class="nav-user">👤 ${username}</span>
+           <button class="nav-logout-btn" type="button">Logout</button>`
+        : `<a href="/auth/login.html" class="nav-login">Login</a>
+           <a href="/auth/signup.html" class="btn-primary">Sign Up</a>`;
 
     document.body.insertAdjacentHTML('afterbegin', `
     <nav class="navbar">
@@ -21,7 +21,15 @@ export function renderNav() {
           <a href="/index.html" class="logo">FinPlatform.</a>
           <span class="dev-badge">(in development)</span>
         </div>
-        <div class="nav-links">
+
+        <button id="nav-toggle" class="nav-toggle" type="button"
+                aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <div id="nav-links" class="nav-links">
           <a href="/charts.html">Charts</a>
           <a href="/calendar.html">Calendar</a>
           <a href="/forum/list.html">Forum</a>
@@ -29,6 +37,15 @@ export function renderNav() {
         </div>
       </div>
     </nav>`);
+
+    // Hamburger toggle (mobile)
+    const toggle = document.getElementById('nav-toggle');
+    const links  = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+        const isOpen = links.classList.toggle('open');
+        toggle.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', isOpen);
+    });
 
     document.querySelector('.nav-logout-btn')?.addEventListener('click', async () => {
         try { await logout({ refresh: Auth.getRefresh() }); } catch (_) {}
